@@ -1,0 +1,28 @@
+:root {
+  --bg: #070306;
+  --surface: rgba(255, 255, 255, 0.045);
+  --border: rgba(0, 229, 255, 0.16);
+  --border-gold: rgba(255, 183, 3, 0.28);
+  --accent: #00e5ff;       /* Arc Reactor Cyan */
+  --accent2: #ff2a3c;      /* Iron Man Armor Crimson */
+  --accent3: #ffd166;      /* Stark Titanium Gold */
+  --text: #eefaff;
+  --muted: rgba(238, 250, 255, 0.55);
+  --font-head: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}

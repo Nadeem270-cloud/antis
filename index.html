@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handy AI – Stark Mark HUD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/splash.css" />
+  <link rel="stylesheet" href="styles/canvas.css" />
+  <link rel="stylesheet" href="styles/controls.css" />
+  <link rel="stylesheet" href="styles/overlays.css" />
+</head>
+<body>
+
+  <!-- NOISE GRAIN -->
+  <div id="noise"></div>
+
+  <!-- CAMERA FLASH -->
+  <div id="flashOverlay"></div>
+
+  <!-- SPLASH / IRONMAN HERO -->
+  <div id="splash">
+    <div class="ironman-bg" aria-hidden="true">
+      <div class="ironman-grid"></div>
+      <div class="ironman-helmet-wrap">
+        <svg class="ironman-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="armorRed" x1="120" y1="60" x2="380" y2="440" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff3b4e" />
+              <stop offset="55%" stop-color="#b50d1e" />
+              <stop offset="100%" stop-color="#4d040c" />
+            </linearGradient>
+            <linearGradient id="armorGold" x1="160" y1="100" x2="340" y2="410" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffe08a" />
+              <stop offset="55%" stop-color="#f2a900" />
+              <stop offset="100%" stop-color="#8c5400" />
+            </linearGradient>
+            <radialGradient id="arcGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#00e5ff" />
+              <stop offset="100%" stop-color="rgba(0,229,255,0)" />
+            </radialGradient>
+          </defs>
+
+          <!-- Spinning Arc Reactor HUD Rings -->
+          <g class="arc-reactor-spin" opacity="0.55">
+            <circle cx="250" cy="250" r="222" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="14 10" />
+            <circle cx="250" cy="250" r="196" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="4 14" />
+          </g>
+          <g class="arc-reactor-spin-rev" opacity="0.45">
+            <circle cx="250" cy="250" r="172" stroke="#ff2a3c" stroke-width="2" stroke-dasharray="28 16" />
+          </g>
+
+          <!-- Iron Man Helmet Outer Armor -->
+          <path d="M250 48 L330 74 L366 138 L374 236 L354 338 L302 418 L250 442 L198 418 L146 338 L126 236 L134 138 L170 74 Z"
+                fill="url(#armorRed)" stroke="#ff6b78" stroke-width="2" />
+
+          <!-- Temple Armor Plates -->
+          <path d="M134 138 L170 74 L190 124 L158 214 L126 236 Z" fill="#6e0712" opacity="0.85" />
+          <path d="M366 138 L330 74 L310 124 L342 214 L374 236 Z" fill="#6e0712" opacity="0.85" />
+
+          <!-- Gold Faceplate -->
+          <path d="M250 76 L296 92 L322 152 L324 226 L300 288 L314 334 L286 388 L250 404 L214 388 L186 334 L200 288 L176 226 L178 152 L204 92 Z"
+                fill="url(#armorGold)" stroke="#fff0b8" stroke-width="1.8" />
+
+          <!-- Forehead Center Seam & Brow -->
+          <path d="M236 86 L250 144 L264 86" fill="#8c0c19" opacity="0.8" />
+          <path d="M180 184 L232 204 L250 198 L268 204 L320 184 L312 200 L266 218 L250 212 L234 218 L188 200 Z"
+                fill="#590810" />
+
+          <!-- Glowing Arc-Cyan Eyes -->
+          <g class="ironman-eyes">
+            <polygon points="186,214 236,228 228,244 190,236" fill="#d9ffff" stroke="#00e5ff" stroke-width="2" />
+            <polygon points="314,214 264,228 272,244 310,236" fill="#d9ffff" stroke="#00e5ff" stroke-width="2" />
+          </g>
+
+          <!-- Cheek & Jaw Panel Lines -->
+          <path d="M180 264 L212 292 L202 342" stroke="#7a4500" stroke-width="3" fill="none" />
+          <path d="M320 264 L288 292 L298 342" stroke="#7a4500" stroke-width="3" fill="none" />
+          <path d="M214 356 L236 346 L264 346 L286 356 L278 378 L222 378 Z" fill="#8f0d1b" stroke="#ffd166" stroke-width="1.5" />
+
+          <!-- Chin Arc Core Accent -->
+          <circle cx="250" cy="462" r="24" fill="url(#arcGlow)" opacity="0.7" />
+          <circle cx="250" cy="462" r="10" fill="#ffffff" stroke="#00e5ff" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="splash-ring"></div>
+    <div class="splash-ring"></div>
+    <div class="splash-ring"></div>
+
+    <div class="splash-content">
+      <div class="stark-tag">Stark Interface · Mark VII</div>
+      <div class="splash-logo">Handy AI</div>
+      <div class="splash-sub">Iron Man Gesture Intelligence HUD</div>
+      <div class="splash-features">
+        <div class="feature-pill">✦ Pinch &amp; Throw Spheres</div>
+        <div class="feature-pill">✦ Thumbs-Up Photo Snap</div>
+        <div class="feature-pill">✦ Air Drawing &amp; Shapes</div>
+      </div>
+      <button class="enter-btn" id="enterBtn">Initialize HUD</button>
+      <p class="splash-note">Camera access required &nbsp;·&nbsp; Best in Chrome / Edge</p>
+    </div>
+  </div>
+
+  <!-- VIDEO + CANVASES -->
+  <div id="videoWrap">
+    <video id="vid" autoplay playsinline muted></video>
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+    <canvas id="drawCanvas"></canvas>
+  </div>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="brand">
+      <span class="brand-name">Handy AI</span>
+      <span class="brand-badge">Mark HUD</span>
+    </div>
+    <div id="modeSwitcher">
+      <button class="mode-btn active" data-mode="play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg>
+        <span>Play</span>
+      </button>
+      <button class="mode-btn" data-mode="drawshape">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+        <span>Shapes</span>
+      </button>
+      <button class="mode-btn" data-mode="write">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>Write</span>
+      </button>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="hud-chip" style="padding:8px 14px;">
+        <div class="hud-dot" id="camDot"></div>
+        <span class="hud-val" id="fpsVal">--</span>
+        <span>fps</span>
+      </div>
+      <div class="hud-chip" style="padding:8px 14px;">
+        <span>✋</span>
+        <span class="hud-val" id="handsVal">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM HUD -->
+  <div id="hud">
+    <div class="hud-chip">
+      <div class="hud-dot" id="gestDot"></div>
+      <span id="gestLabel">Awaiting gesture</span>
+    </div>
+  </div>
+
+  <!-- PHOTO PREVIEW CARD -->
+  <div id="photoCard">
+    <img id="photoThumb" alt="Captured snapshot" />
+    <div class="photo-actions">
+      <a id="photoDl" class="photo-dl" href="#" download="handy-ai-photo.png">Save PNG</a>
+      <button id="photoClose" class="photo-close" title="Close preview">✕</button>
+    </div>
+  </div>
+
+  <!-- HELP PANEL -->
+  <div id="help">
+    <h4 id="helpTitle">Mark HUD · Play</h4>
+    <div class="tip"><span class="tip-icon">✦</span><span id="helpLine1">Pinch on an energy ball to grab it</span></div>
+    <div class="tip"><span class="tip-icon">✦</span><span id="helpLine2">Let go while moving hand to throw it</span></div>
+    <div class="tip"><span class="tip-icon">✦</span><span id="helpLine3">Thumbs up 👍 anytime to snap a photo</span></div>
+  </div>
+
+  <!-- MODE STRIPE -->
+  <div id="modeStripe"></div>
+
+  <!-- CLEAR BUTTON & SHAKE RING -->
+  <div id="shakeRing">
+    <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <circle class="ring-bg" cx="30" cy="30" r="25"/>
+      <circle class="ring-fill" cx="30" cy="30" r="25" id="ringFill"/>
+      <text class="ring-icon" x="30" y="34" transform="rotate(90,30,30)">✋</text>
+    </svg>
+  </div>
+  <button id="clearBtn">Clear Canvas</button>
+
+  <!-- GESTURE TOAST -->
+  <div id="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="scripts/core/config.js"></script>
+  <script src="scripts/core/state.js"></script>
+  <script src="scripts/core/utils.js"></script>
+  <script src="scripts/ui/hud.js"></script>
+  <script src="scripts/audio/audio.js"></script>
+  <script src="scripts/effects/background.js"></script>
+  <script src="scripts/effects/fx.js"></script>
+  <script src="scripts/effects/balls.js"></script>
+  <script src="scripts/effects/shapes.js"></script>
+  <script src="scripts/modes/play.js"></script>
+  <script src="scripts/modes/shapes.js"></script>
+  <script src="scripts/modes/write.js"></script>
+  <script src="scripts/tracking/photo.js"></script>
+  <script src="scripts/tracking/gestures.js"></script>
+  <script src="scripts/tracking/mediapipe.js"></script>
+  <script src="scripts/core/main.js"></script>
+</body>
+</html>

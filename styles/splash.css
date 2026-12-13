@@ -1,0 +1,242 @@
+/* ── IRON MAN HERO / SPLASH SCREEN ─────────────────── */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(0, 229, 255, 0.14) 0%, rgba(180, 18, 34, 0.24) 36%, rgba(16, 4, 8, 0.96) 72%, #050204 100%);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+#splash.out {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+/* Stark HUD hex/grid overlay on hero */
+.ironman-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ironman-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.85) 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.85) 20%, transparent 80%);
+}
+
+.ironman-helmet-wrap {
+  position: relative;
+  width: min(72vw, 560px);
+  height: min(72vw, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.42;
+  filter: drop-shadow(0 0 45px rgba(255, 42, 60, 0.35)) drop-shadow(0 0 90px rgba(0, 229, 255, 0.22));
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.ironman-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ironman-eyes {
+  filter: drop-shadow(0 0 14px #00e5ff) drop-shadow(0 0 28px #ffffff);
+  animation: eyeGlow 2.8s ease-in-out infinite;
+}
+
+.arc-reactor-spin {
+  transform-origin: 250px 250px;
+  animation: reactorSpin 18s linear infinite;
+}
+
+.arc-reactor-spin-rev {
+  transform-origin: 250px 250px;
+  animation: reactorSpinRev 12s linear infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.02); }
+}
+
+@keyframes eyeGlow {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.68; }
+}
+
+@keyframes reactorSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reactorSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Foreground content above Iron Man background */
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.stark-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  background: rgba(255, 42, 60, 0.12);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.splash-logo {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 6.8rem);
+  letter-spacing: -2px;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent) 36%, var(--accent3) 68%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.25));
+}
+
+.splash-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 44px;
+}
+
+.splash-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 48px;
+  max-width: 720px;
+}
+
+.feature-pill {
+  background: rgba(12, 6, 10, 0.68);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  border-radius: 100px;
+  padding: 9px 18px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 14px rgba(255, 42, 60, 0.08);
+}
+
+.enter-btn {
+  position: relative;
+  padding: 18px 52px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #050a0f;
+  background: linear-gradient(135deg, var(--accent) 0%, #7ef6ff 55%, var(--accent3) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 100px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 0 38px rgba(0, 229, 255, 0.42), 0 0 65px rgba(255, 42, 60, 0.25);
+}
+.enter-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+  border-radius: inherit;
+}
+.enter-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 55px rgba(0, 229, 255, 0.65), 0 0 90px rgba(255, 42, 60, 0.4);
+}
+.enter-btn:active {
+  transform: scale(0.98);
+}
+
+.splash-note {
+  margin-top: 24px;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+/* Animated Arc Reactor Rings */
+.splash-ring {
+  position: absolute;
+  z-index: 1;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.07);
+  animation: ringPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.splash-ring:nth-child(2) {
+  width: 620px;
+  height: 620px;
+  animation-delay: -1.5s;
+  border-color: rgba(255, 42, 60, 0.18);
+  border-style: dashed;
+}
+.splash-ring:nth-child(3) {
+  width: 820px;
+  height: 820px;
+  animation-delay: -3s;
+  border-color: rgba(255, 209, 102, 0.12);
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 0.45; }
+}
+
+@media (max-width: 600px) {
+  .splash-features {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+}

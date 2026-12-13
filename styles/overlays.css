@@ -1,0 +1,259 @@
+/* ── BOTTOM HUD ─────────────────────────────────────── */
+#hud {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 100;
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+#hud.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hud-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(10, 4, 8, 0.76);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  backdrop-filter: blur(16px);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.06);
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.3s;
+}
+.hud-dot.on {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.hud-val {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── GESTURE TOAST ──────────────────────────────────── */
+#toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  z-index: 150;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  letter-spacing: -1px;
+  color: var(--text);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  text-shadow: 0 0 40px currentColor;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ── HELP PANEL ─────────────────────────────────────── */
+#help {
+  position: fixed;
+  bottom: 86px;
+  right: 24px;
+  z-index: 100;
+  background: rgba(10, 4, 8, 0.84);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  backdrop-filter: blur(20px);
+  font-size: 0.7rem;
+  line-height: 1.9;
+  color: var(--muted);
+  min-width: 245px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(0, 229, 255, 0.04);
+}
+#help.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#help h4 {
+  color: var(--accent3);
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#help .tip { display: flex; gap: 10px; }
+#help .tip-icon { color: var(--accent); min-width: 18px; }
+
+/* ── SHAKE PROGRESS RING ─────────────────────────────── */
+#shakeRing {
+  position: fixed;
+  bottom: 80px;
+  right: 32px;
+  z-index: 100;
+  width: 60px;
+  height: 60px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+#shakeRing.visible { opacity: 1; }
+#shakeRing svg {
+  width: 60px;
+  height: 60px;
+  transform: rotate(-90deg);
+}
+#shakeRing .ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 4;
+}
+#shakeRing .ring-fill {
+  fill: none;
+  stroke: var(--accent3);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 157;
+  stroke-dashoffset: 157;
+  transition: stroke-dashoffset 0.15s ease, stroke 0.3s;
+  filter: drop-shadow(0 0 6px var(--accent3));
+}
+#shakeRing .ring-icon {
+  font-size: 22px;
+  dominant-baseline: middle;
+  text-anchor: middle;
+}
+
+/* ── CAMERA FLASH & PHOTO PREVIEW ───────────────────── */
+#flashOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease-out;
+}
+#flashOverlay.flash {
+  opacity: 0.85;
+  transition: none;
+}
+
+#photoCard {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 120;
+  width: 186px;
+  padding: 10px;
+  background: rgba(10, 4, 8, 0.88);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 14px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 229, 255, 0.15);
+  opacity: 0;
+  transform: translateY(18px) scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#photoCard.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+#photoThumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 209, 102, 0.25);
+  display: block;
+  margin-bottom: 8px;
+}
+.photo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.photo-dl {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #050a0f;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  border-radius: 999px;
+  font-weight: 500;
+}
+.photo-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.photo-close:hover {
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+
+/* ── NOISE OVERLAY ──────────────────────────────────── */
+#noise {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+/* ── MODE INDICATOR STRIPE ──────────────────────────── */
+#modeStripe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 101;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.25,1,0.5,1), background 0.4s;
+  opacity: 0;
+}
+#modeStripe.visible {
+  opacity: 1;
+  transform: scaleX(1);
+}
